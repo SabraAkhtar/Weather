@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+    </style>
+</head>
+<body>
+    <input type="text">
+    <button>Get Weather</button>
+    <h1></h1>
+    
+</body>
+<script>
+    let input = document.querySelector('input');    
+    let button = document.querySelector('button');  
+    let h1 = document.querySelector('h1');
+    
+    button.addEventListener('click',()=>{
+       let cityName=input.value;  
+     fetch(`https://api.openweathermap.org/data/2.5/weather?q=${cityName}&appid=70556c908f009da2d71257be23d08deb&units=metric`)
+     .then(Response => Response.json())     
+        .then(data => {
+            console.log(data);
+            h1.innerText = `Temperature in ${cityName} is ${data.main.temp}°C`
+         }  
+     )
+
+
+        
+     });
+</script>
+</html>
